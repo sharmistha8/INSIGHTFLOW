@@ -1,0 +1,4 @@
+const products=[['Cloud Suite','Software'],['Analytics Pro','Software'],['Team Workspace','Services'],['Security Plus','Services'],['Data Connect','Software'],['Onboarding','Services']];
+const regions=['North America','Europe','Asia Pacific','Latin America'];
+export const sampleRows=Array.from({length:96},(_,i)=>{const d=new Date(2025,0,3+i*3);const [product,category]=products[(i*7+Math.floor(i/5))%products.length];const quantity=1+(i*3)%18;const unitPrice=[79,129,249,399,159,599][(i*7+Math.floor(i/5))%6];return {'Order ID':`IF-${String(1001+i).padStart(5,'0')}`,'Order Date':d.toISOString().slice(0,10),Product:product,Category:category,Quantity:quantity,'Unit Price':unitPrice,Revenue:quantity*unitPrice,Region:regions[(i*5+Math.floor(i/3))%4]};});
+export const sampleColumns=Object.keys(sampleRows[0]);
